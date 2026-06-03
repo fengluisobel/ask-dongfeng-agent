@@ -66,13 +66,13 @@ sync_github_repo() {
 
   if command -v git >/dev/null 2>&1; then
     if [ -d "$target/.git" ]; then
-      git -C "$target" pull --ff-only
+      git -C "$target" pull --ff-only 2>&1
     elif [ -e "$target" ]; then
       echo "Target exists but is not a Git repo: $target" >&2
       echo "Move it aside or set a different target directory." >&2
       exit 1
     else
-      git clone "https://github.com/$repo.git" "$target"
+      git clone "https://github.com/$repo.git" "$target" 2>&1
     fi
     return
   fi
@@ -122,7 +122,7 @@ chmod +x "$repo_root/scripts/"*.sh 2>/dev/null || true
 if [ -d "$ask_dir/.git" ]; then
   echo "Updating Ask DongFeng skill repo: $ask_dir"
   if command -v git >/dev/null 2>&1; then
-    git -C "$ask_dir" pull --ff-only
+    git -C "$ask_dir" pull --ff-only 2>&1
   else
     echo "Ask DongFeng repo exists but git is unavailable: $ask_dir" >&2
     exit 1

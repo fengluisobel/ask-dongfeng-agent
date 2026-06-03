@@ -21,12 +21,12 @@ function Sync-GitHubRepo {
     $Git = Get-Command git -ErrorAction SilentlyContinue
     if ($Git) {
         if (Test-Path (Join-Path $TargetDir ".git")) {
-            git -C $TargetDir pull --ff-only
+            git -C $TargetDir pull --ff-only 2>&1 | Write-Host
         } elseif (Test-Path $TargetDir) {
             throw "Target exists but is not a Git repo: $TargetDir. Move it aside or set a different target directory."
         } else {
             New-Item -ItemType Directory -Force (Split-Path $TargetDir -Parent) | Out-Null
-            git clone "https://github.com/$Repo.git" $TargetDir
+            git clone "https://github.com/$Repo.git" $TargetDir 2>&1 | Write-Host
         }
         return
     }
@@ -81,7 +81,7 @@ if (-not $RepoRoot) {
 if (Test-Path (Join-Path $AskDir ".git")) {
     Write-Step "Updating Ask DongFeng skill repo: $AskDir"
     if (Get-Command git -ErrorAction SilentlyContinue) {
-        git -C $AskDir pull --ff-only
+        git -C $AskDir pull --ff-only 2>&1 | Write-Host
     } else {
         throw "Ask DongFeng repo exists but git is unavailable: $AskDir"
     }
