@@ -1,0 +1,45 @@
+name: Install or startup bug
+description: Report a problem installing Hermes, Ask DongFeng, or launching the GUI.
+title: "[install]: "
+labels: ["install", "bug"]
+body:
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Windows native PowerShell
+        - Windows WSL2
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: hermes_version
+    attributes:
+      label: Hermes version
+      placeholder: "Output of: hermes --version"
+  - type: textarea
+    id: command
+    attributes:
+      label: Command run
+      render: shell
+      placeholder: ".\\scripts\\install.ps1 or ./scripts/install.sh"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor output
+      render: text
+      placeholder: "Output of ask-dongfeng-agent-doctor"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
