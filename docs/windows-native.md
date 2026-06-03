@@ -13,11 +13,18 @@ They are separate environments. Installing the skill in one does not make it ava
 
 ## Native Windows
 
-Native Windows Hermes usually lives under:
+Native Windows Hermes may live under either:
 
 ```text
+%USERPROFILE%\.hermes
 %LOCALAPPDATA%\hermes
 ```
+
+Ask DongFeng Agent uses this order:
+
+1. `HERMES_HOME`, if set.
+2. Existing `%USERPROFILE%\.hermes`.
+3. `%LOCALAPPDATA%\hermes`.
 
 Use:
 
@@ -60,6 +67,20 @@ hermes --version
 ```
 
 that proves native Windows Hermes exists from PowerShell.
+
+Also check which executable PowerShell is using:
+
+```powershell
+where.exe hermes
+```
+
+If it points to something like `C:\Python313\Scripts\hermes.exe`, that can still be valid, but it may not match the newest official installer layout. Run:
+
+```powershell
+.\scripts\doctor.ps1
+```
+
+and check which Hermes home it reports.
 
 ## Common Problems
 
@@ -110,4 +131,3 @@ For new Windows users:
 1. Try native Windows first.
 2. If native Desktop or terminal behavior is unstable, use WSL2.
 3. Keep one environment as the primary Hermes environment to avoid duplicate skill installs.
-

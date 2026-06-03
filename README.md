@@ -51,6 +51,8 @@ If the command shims are not on `PATH`, run from the cloned repo:
 .\scripts\start.ps1
 ```
 
+Windows Hermes installs have used both `%USERPROFILE%\.hermes` and `%LOCALAPPDATA%\hermes` depending on installer/version. The scripts honor `HERMES_HOME` first, then detect an existing `%USERPROFILE%\.hermes`, then fall back to `%LOCALAPPDATA%\hermes`.
+
 ### Windows + WSL2
 
 Run inside WSL:
@@ -172,4 +174,3 @@ pwsh -NoProfile -File scripts/doctor.ps1 -CheckOnly
 ## License
 
 MIT
-

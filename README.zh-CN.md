@@ -51,6 +51,8 @@ ask-dongfeng-agent-start
 .\scripts\start.ps1
 ```
 
+Windows Hermes 不同安装方式可能使用 `%USERPROFILE%\.hermes` 或 `%LOCALAPPDATA%\hermes`。脚本会优先使用 `HERMES_HOME`，然后探测已有的 `%USERPROFILE%\.hermes`，最后回退到 `%LOCALAPPDATA%\hermes`。
+
 ### Windows + WSL2
 
 在 WSL 中运行：
@@ -129,4 +131,3 @@ Ask DongFeng 的作用是提升控制闭环、漂移检测和审查门槛。它�
 ## License
 
 MIT
-

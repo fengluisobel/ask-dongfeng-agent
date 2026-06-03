@@ -48,7 +48,13 @@ function Sync-GitHubRepo {
     }
 }
 
-$HermesHome = if ($env:HERMES_HOME) { $env:HERMES_HOME } else { Join-Path $env:LOCALAPPDATA "hermes" }
+if ($env:HERMES_HOME) {
+    $HermesHome = $env:HERMES_HOME
+} elseif (Test-Path (Join-Path $env:USERPROFILE ".hermes")) {
+    $HermesHome = Join-Path $env:USERPROFILE ".hermes"
+} else {
+    $HermesHome = Join-Path $env:LOCALAPPDATA "hermes"
+}
 $AgentDir = if ($env:ASK_DONGFENG_AGENT_DIR) { $env:ASK_DONGFENG_AGENT_DIR } else { Join-Path $HermesHome "ask-dongfeng-agent" }
 $AskDir = if ($env:ASK_DONGFENG_DIR) { $env:ASK_DONGFENG_DIR } else { Join-Path $HermesHome "ask-dongfeng" }
 $SkillHome = Join-Path $HermesHome "skills\software-development\ask-dongfeng"
